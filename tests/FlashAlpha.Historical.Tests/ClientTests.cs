@@ -179,7 +179,7 @@ public class SellWindowTests
     [Fact]
     public async Task SellWindowTypedAsync_SendsAtAndBindsEveryField()
     {
-        var handler = new Handler(HttpStatusCode.OK, """{"symbol":"SPY","session":"2026-10-16","spot":772.255,"quoted_at":"2026-10-16T13:35:00Z","legs_indicative":false,"windows":[{"expiry":"2026-10-16","days_to_expiry":0,"action":"sell","candidates":[{"structure":"short_put","exit":"expiry","legs":[{"side":"sell","quantity":1,"type":"put","strike":769,"delta":-0.19,"bid":0.39,"ask":0.4}],"mid_credit":0.395}]},{"expiry":"2026-10-23","days_to_expiry":7,"action":"skip"},{"expiry":"2026-10-30","days_to_expiry":14,"action":"skip"},{"action":"unavailable"}],"endpoint_version":"2026.09.30","data_as_of":{"node":"f3"},"archive_as_of":{"node":"f3"}}""");
+        var handler = new Handler(HttpStatusCode.OK, """{"symbol":"SPY","session":"2026-10-16","spot":500.0,"quoted_at":"2026-10-16T13:35:00Z","legs_indicative":false,"windows":[{"expiry":"2026-10-16","days_to_expiry":0,"action":"sell","candidates":[{"structure":"short_put","exit":"expiry","legs":[{"side":"sell","quantity":1,"type":"put","strike":490,"delta":-0.2,"bid":1.0,"ask":1.2}],"mid_credit":1.1}]},{"expiry":"2026-10-23","days_to_expiry":7,"action":"skip"},{"expiry":"2026-10-30","days_to_expiry":14,"action":"skip"},{"action":"unavailable"}],"endpoint_version":"2026.09.30","data_as_of":{"node":"replay-1"},"archive_as_of":{"node":"replay-1"}}""");
         using var client = Make(handler);
 
         var r = await client.SellWindowTypedAsync("SPY", "2026-10-16T09:35:00");
@@ -189,10 +189,10 @@ public class SellWindowTests
         Assert.Contains("at=2026-10-16T09%3A35%3A00", uri.ToString());
         Assert.Equal(4, r!.Windows!.Count);
         var trade = r.Windows[0].Candidates![0];
-        Assert.Equal(0.395, trade.MidCredit);
-        Assert.Equal(769, trade.Legs![0].Strike);
+        Assert.Equal(1.1, trade.MidCredit);
+        Assert.Equal(490, trade.Legs![0].Strike);
         Assert.Null(r.Windows[3].Expiry);
-        Assert.Equal("f3", r.ArchiveAsOf!.Node);
+        Assert.Equal("replay-1", r.ArchiveAsOf!.Node);
     }
 
     [Fact]
