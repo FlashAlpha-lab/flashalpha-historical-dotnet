@@ -31,7 +31,8 @@ Console.WriteLine(snap.GetProperty("regime").GetString());
 ```
 
 The `at` parameter accepts strings (`"2026-03-05T15:30:00"` or
-`"2026-03-05"` → defaults to 16:00 ET) and `DateTime` overloads.
+`"2026-03-05"`) and `DateTime` overloads. A date-only `at` resolves to the
+session close: 15:55 ET for exposure endpoints such as `gex`.
 
 ### Sample response
 
@@ -47,7 +48,7 @@ var gex = await hx.GexAsync("AAPL", "2026-03-20T11:30:00", expiration: "2026-03-
 {
   "symbol": "AAPL",
   "underlying_price": 250.0,
-  "as_of": "2026-03-20T15:30:00Z",
+  "as_of": "2026-03-20T11:30:00",
   "gamma_flip": 246.5,
   "gamma_flip_status": "available",
   "net_gex": 412500000,
