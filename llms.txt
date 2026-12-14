@@ -12,8 +12,8 @@ timestamp to ask "what did dealer positioning look like at 14:30 ET on
 - Package: `dotnet add package FlashAlpha.Historical`
 - Target: .NET 8.0+
 - Auth: same `X-Api-Key` you use for `api.flashalpha.com`
-- Playground: <https://lab.flashalpha.com/swagger>
-- API project URL: <https://historical.flashalpha.com>
+- Playground: <https://flashalpha.com/docs/historical-playground>
+- API docs: <https://flashalpha.com/docs/historical-api>
 
 ## What this SDK provides
 
@@ -143,8 +143,8 @@ await foreach (var step in Replay.RunAsync(
 ## Links
 
 - <https://flashalpha.com> — sign up
-- <https://historical.flashalpha.com> — historical API project page
-- <https://lab.flashalpha.com/swagger> — interactive playground
+- <https://flashalpha.com/docs/historical-api> — historical API docs
+- <https://flashalpha.com/docs/historical-playground> — interactive playground
 - <https://github.com/FlashAlpha-lab/flashalpha-historical-dotnet> — this repository
 - <https://www.nuget.org/packages/FlashAlpha.Historical> — NuGet package
 - <https://github.com/FlashAlpha-lab/flashalpha-dotnet> — live SDK

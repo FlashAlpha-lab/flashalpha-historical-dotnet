@@ -226,7 +226,7 @@ If your agent is narrating positioning at a historical moment:
 ## Links
 
 - <https://flashalpha.com> — sign up (Alpha plan or higher needed)
-- <https://historical.flashalpha.com> — historical API project page
-- <https://lab.flashalpha.com/swagger> — interactive playground
+- <https://flashalpha.com/docs/historical-api> — historical API docs
+- <https://flashalpha.com/docs/historical-playground> — interactive playground
 - <https://github.com/FlashAlpha-lab/flashalpha-historical-dotnet> — source
 - <https://www.nuget.org/packages/FlashAlpha.Historical> — NuGet

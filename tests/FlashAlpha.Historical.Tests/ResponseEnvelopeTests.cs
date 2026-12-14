@@ -19,7 +19,7 @@ public class ResponseEnvelopeTests
       "net_gex": 1234.5,
       "endpoint_version": "2026.08.25",
       "data_as_of": {
-        "node": "f3",
+        "node": "replay-1",
         "equity_feed": null,
         "equity_options_feed": null,
         "index_feed": null,
@@ -31,7 +31,7 @@ public class ResponseEnvelopeTests
         "macro_feed": null
       },
       "archive_as_of": {
-        "node": "f3",
+        "node": "replay-1",
         "equity_feed": "2024-03-15T14:29:59.500Z",
         "equity_options_feed": "2024-03-15T14:29:58.100Z",
         "index_feed": null,
@@ -53,7 +53,7 @@ public class ResponseEnvelopeTests
         Assert.NotNull(gex);
         Assert.Equal("2026.08.25", gex!.EndpointVersion);
         Assert.NotNull(gex.ArchiveAsOf);
-        Assert.Equal("f3", gex.ArchiveAsOf!.Node);
+        Assert.Equal("replay-1", gex.ArchiveAsOf!.Node);
         Assert.Equal("2024-03-15T14:29:58.100Z", gex.ArchiveAsOf.EquityOptionsFeed);
     }
 

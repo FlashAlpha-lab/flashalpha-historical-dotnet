@@ -4,7 +4,7 @@ A complete, runnable backtest template in one file. It replays the FlashAlpha Hi
 entries and exits from the same endpoint outputs you would read live, fills trades on real historical bid/ask
 quotes, and writes `trades.csv` and `equity.csv`.
 
-Guide: [How to Backtest Options Strategies in Python](https://flashalpha.com/articles/how-to-backtest-options-strategies-python-flashalpha-historical-api).
+Guide: [How to Backtest Options Strategies in Python](https://flashalpha.com/articles/how-to-backtest-options-strategies-python-flashalpha-historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-dotnet&utm_content=backtester).
 The reference version is the [Python backtester](https://github.com/FlashAlpha-lab/flashalpha-historical-python/tree/main/examples/backtester).
 
 This is a C# port of `flashalpha_backtest.py`. Given the same data, it produces the same trades, equity curve and
