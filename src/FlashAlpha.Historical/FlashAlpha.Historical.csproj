@@ -12,7 +12,7 @@
     <Version>0.4.0-rc.15</Version>
     <Authors>FlashAlpha</Authors>
     <Company>FlashAlpha</Company>
-    <Description>Official .NET SDK for the FlashAlpha Historical API — point-in-time replay of GEX, gamma flip, VRP, narrative, max pain, 0DTE, and the full stock summary at any minute back to 2017-01-03. Backtest options strategies against 80B+ option rows. Replay the sell-window sell-or-skip call for any session since 2018.</Description>
+    <Description>Official .NET SDK for the FlashAlpha Historical API — point-in-time replay of GEX, gamma flip, VRP, narrative, max pain, 0DTE, and the full stock summary at any minute back to 2017-01-03. Backtest options strategies minute by minute. Replay the sell-window sell-or-skip call for any session since 2018.</Description>
     <PackageTags>options options-backtest historical-options gamma-exposure gex greeks options-analytics implied-volatility 0dte volatility-surface vrp variance-risk-premium svi point-in-time replay backtesting sell-window option-selling short-premium flashalpha-historical</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://flashalpha.com/docs/historical-api</PackageProjectUrl>

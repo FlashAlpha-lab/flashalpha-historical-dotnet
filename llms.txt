@@ -1,17 +1,17 @@
 # FlashAlpha.Historical .NET SDK
 
 > Official .NET / C# client for the **FlashAlpha Historical API** —
-> point-in-time replay of every live options-analytics endpoint
+> point-in-time replay of the live options-analytics endpoints
 > (GEX, gamma flip, VRP, narrative, max pain, 0DTE, full stock
 > summary, exposure levels) at any minute back to 2017-01-03.
 
 Same response shapes as the live FlashAlpha API — just pass an `at`
 timestamp to ask "what did dealer positioning look like at 14:30 ET on
-2020-03-16?". Backtest options strategies against 80B+ option rows.
+2020-03-16?". Backtest options strategies minute by minute.
 
 - Package: `dotnet add package FlashAlpha.Historical`
 - Target: .NET 8.0+
-- Auth: same `X-Api-Key` you use for `api.flashalpha.com`
+- Auth: same `X-Api-Key` you use for `lab.flashalpha.com`
 - Playground: <https://flashalpha.com/docs/historical-playground>
 - API docs: <https://flashalpha.com/docs/historical-api>
 
