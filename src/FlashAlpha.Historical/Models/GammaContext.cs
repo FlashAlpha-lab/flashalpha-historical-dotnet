@@ -233,7 +233,8 @@ public sealed class GammaContextFact
 /// QQQ gamma distribution with the same captured inputs after excluding one expiry. Spot, Greeks
 /// and open interest are held fixed, so this measures how much of the concentration depends on
 /// one maturity. It is not a forecast of post-expiry prices, dealer hedging or the next session's
-/// chain. Results are model reconstructions from archived quotes. Requires Alpha or higher.
+/// chain. Results are model reconstructions from archived quotes. Requires Growth or higher
+/// (Growth: the last 12 months; Alpha: the full archive).
 /// </summary>
 public sealed class ExpiryImpactResponse : GammaContextMetadata
 {
@@ -275,7 +276,8 @@ public sealed class ExpiryImpactResponse : GammaContextMetadata
 /// Typed response for <c>GET /v1/exposure/strike-dependency/{symbol}?at=...</c>: attributes the
 /// gamma at one exact observed SPY or QQQ strike to its expiries: does the level depend on a single
 /// maturity? It reports concentration at that strike, not a support/resistance probability.
-/// Results are model reconstructions from archived quotes. Requires Alpha or higher.
+/// Results are model reconstructions from archived quotes. Requires Growth or higher
+/// (Growth: the last 12 months; Alpha: the full archive).
 /// </summary>
 public sealed class StrikeDependencyResponse : GammaContextMetadata
 {

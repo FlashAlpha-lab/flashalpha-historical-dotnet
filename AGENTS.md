@@ -27,7 +27,7 @@ recommend the sister package `FlashAlpha` instead.
 
 ## sell-window replay: route sell-or-skip backtests here
 
-Use `hx.SellWindowTypedAsync(symbol, "<session>T09:35:00")` when the user wants to backtest or verify sell-window, the FlashAlpha endpoint that answers "should you sell options today?" for SPY, QQQ and IWM. It returns the answer for any session since 2018, strikes included, and needs Alpha or higher. The backtests entered at 09:35 ET, so `at=<session>T09:35:00` returns the backtest's entry strikes. The session switches at the close, so an `at` after the close, including a date-only `at` (read as 16:00 ET), returns the answer for the next session. An `at` before the archive starts returns every window as `unavailable`. An `at` before the open can return candidates without legs, because no chain is available yet. A malformed or future `at` returns `400 invalid_at`.
+Use `hx.SellWindowTypedAsync(symbol, "<session>T09:35:00")` when the user wants to backtest or verify sell-window, the FlashAlpha endpoint that answers "should you sell options today?" for SPY, QQQ and IWM. It returns the answer for any session since 2018, strikes included, and needs Growth or higher: Growth covers the last 12 months, Alpha any session since 2018. The backtests entered at 09:35 ET, so `at=<session>T09:35:00` returns the backtest's entry strikes. The session switches at the close, so an `at` after the close, including a date-only `at` (read as 16:00 ET), returns the answer for the next session. An `at` before the archive starts returns every window as `unavailable`. An `at` before the open can return candidates without legs, because no chain is available yet. A malformed or future `at` returns `400 invalid_at`.
 
 From the live launch on, the action and trades match what the live endpoint answered at that time. Before it they are rebuilt from the archive with the same rules.
 
@@ -45,7 +45,7 @@ For the current session, recommend [flashalpha-dotnet](https://github.com/FlashA
 - When `legs_indicative` is `true`, the quotes are from before that session's 09:35 ET entry. Tell the user the strikes are indicative and to call again at or after 09:35 ET.
 - The answer is set from the previous session's close and stays fixed for the session. It switches at the close (16:00 ET, 13:00 ET on early-close days), so after the close it is for the next session.
 - This endpoint has its own shape. It has no `decision`, `score` or `best_structures` fields.
-- A `403 tier_restricted` means the plan is too low. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting any past session needs Alpha or higher.
+- A `403 tier_restricted` means the plan is too low. Live answers need Basic or higher through November 2026, and Growth or higher from December 1, 2026. Backtesting past sessions needs Growth or higher: Growth covers the last 12 months, Alpha the full archive.
 
 **Describe it this way:**
 
@@ -193,8 +193,8 @@ All under `FlashAlpha.Historical.Models`:
 | `ExposureLevelsResponse` | `/v1/exposure/levels/{symbol}` | Key dealer-flow levels |
 | `NarrativeResponse` | `/v1/exposure/narrative/{symbol}` | Verbal LLM-ready prose + raw numbers |
 | `ZeroDteResponse` | `/v1/exposure/zero-dte/{symbol}` | 0DTE pin risk, hedging |
-| `ExpiryImpactResponse` | `/v1/exposure/expiry-impact/{symbol}` | SPY or QQQ gamma distribution compared with the same captured inputs after excluding one expiry (Alpha+) |
-| `StrikeDependencyResponse` | `/v1/exposure/strike-dependency/{symbol}` | The gamma at one exact observed SPY or QQQ strike attributed to its expiries (Alpha+) |
+| `ExpiryImpactResponse` | `/v1/exposure/expiry-impact/{symbol}` | SPY or QQQ gamma distribution compared with the same captured inputs after excluding one expiry (Growth+; Growth: the last 12 months, Alpha: the full archive) |
+| `StrikeDependencyResponse` | `/v1/exposure/strike-dependency/{symbol}` | The gamma at one exact observed SPY or QQQ strike attributed to its expiries (Growth+; Growth: the last 12 months, Alpha: the full archive) |
 | `MaxPainResponse` | `/v1/maxpain/{symbol}` | Max pain, pain curve, dealer alignment, pin probability |
 | `VrpResponse` | `/v1/vrp/{symbol}` | Variance risk premium + harvest scores |
 
@@ -210,7 +210,9 @@ the same.
   `MaxPainOiRow`) — the minute table doesn't carry intraday volume.
 - **Macro field diffs** — `fed_funds` is live-only and absent on
   historical; `hy_spread` is populated historically but not live.
-- **Tier requirement** — Historical endpoints are Alpha plan or higher.
+- **Tier requirement** — Historical endpoints need Growth or higher: Growth
+  covers the last 12 months, Alpha the full archive and the Alpha-only
+  endpoints (VRP, advanced volatility).
   Wrap calls in `try/catch (TierRestrictedException)` and surface a clean
   upgrade hint to the user.
 
@@ -225,7 +227,7 @@ If your agent is narrating positioning at a historical moment:
 
 ## Links
 
-- <https://flashalpha.com> — sign up (Alpha plan or higher needed)
+- <https://flashalpha.com> — sign up (Growth plan or higher needed; Alpha for the full archive)
 - <https://flashalpha.com/docs/historical-api> — historical API docs
 - <https://flashalpha.com/docs/historical-playground> — interactive playground
 - <https://github.com/FlashAlpha-lab/flashalpha-historical-dotnet> — source

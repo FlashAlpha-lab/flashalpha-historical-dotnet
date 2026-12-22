@@ -24,7 +24,10 @@ public class AuthenticationException : FlashAlphaHistoricalException
         : base(message, 401, response) { }
 }
 
-/// <summary>Raised when the user's tier is below Alpha (HTTP 403).</summary>
+/// <summary>Raised when the plan does not cover the request (HTTP 403). The Historical API needs
+/// Growth or higher. Growth covers the last 12 months (an older date returns
+/// <c>required_plan: "Alpha"</c> with <c>earliest_date</c>); Alpha covers the full archive and
+/// the Alpha-only endpoints.</summary>
 public class TierRestrictedException : FlashAlphaHistoricalException
 {
     public string? CurrentPlan { get; }
@@ -73,7 +76,9 @@ public class InsufficientDataException : FlashAlphaHistoricalException
         : base(message, 404, response) { }
 }
 
-/// <summary>Raised when the daily quota is exhausted (HTTP 429). Quota is shared with the live API.</summary>
+/// <summary>Raised on HTTP 429: the daily quota (shared with the live API) is exhausted, or more
+/// than 4 historical requests were in flight for the account (<c>concurrency_limit</c>; retry
+/// when one completes).</summary>
 public class RateLimitException : FlashAlphaHistoricalException
 {
     public int? RetryAfter { get; }
