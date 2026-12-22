@@ -26,7 +26,7 @@ public sealed class FlashAlphaHistoricalClient : IDisposable
     /// <summary>
     /// Creates a new <see cref="FlashAlphaHistoricalClient"/>.
     /// </summary>
-    /// <param name="apiKey">Your FlashAlpha API key — same key as live. Alpha plan or higher.</param>
+    /// <param name="apiKey">Your FlashAlpha API key — same key as live. Growth plan or higher (Growth: the last 12 months; Alpha: the full archive).</param>
     /// <param name="baseUrl">Override the API base URL.</param>
     /// <param name="timeout">Request timeout in seconds. Default 60 (cold adv_volatility / stock_summary can take ~1.5s).</param>
     public FlashAlphaHistoricalClient(string apiKey, string? baseUrl = null, int timeout = 60)
@@ -440,7 +440,8 @@ public sealed class FlashAlphaHistoricalClient : IDisposable
     /// hedging or the next session's chain. Replays the same calculation at <paramref name="at"/> on
     /// historical.flashalpha.com. A date-only <paramref name="at"/> uses 15:55 ET. Results are model
     /// reconstructions from archived quotes; original publication and OI revision times are
-    /// unverified. Requires Alpha or higher. Other symbols return 422 <c>unsupported_symbol</c>.
+    /// unverified. Requires Growth or higher (Growth: the last 12 months; Alpha: the full archive).
+    /// Other symbols return 422 <c>unsupported_symbol</c>.
     /// </summary>
     /// <param name="symbol"><c>SPY</c> or <c>QQQ</c>.</param>
     /// <param name="at">Required replay time.</param>
@@ -478,8 +479,8 @@ public sealed class FlashAlphaHistoricalClient : IDisposable
     /// depend on a single maturity? It reports concentration at that strike, not a support/resistance
     /// probability. Replays the same calculation at <paramref name="at"/> on historical.flashalpha.com.
     /// A date-only <paramref name="at"/> uses 15:55 ET. Results are model reconstructions from archived
-    /// quotes; original publication and OI revision times are unverified. Requires Alpha or higher.
-    /// Other symbols return 422 <c>unsupported_symbol</c>.
+    /// quotes; original publication and OI revision times are unverified. Requires Growth or higher
+    /// (Growth: the last 12 months; Alpha: the full archive). Other symbols return 422 <c>unsupported_symbol</c>.
     /// </summary>
     /// <param name="symbol"><c>SPY</c> or <c>QQQ</c>.</param>
     /// <param name="at">Required replay time.</param>
@@ -614,7 +615,8 @@ public sealed class FlashAlphaHistoricalClient : IDisposable
     /// at <paramref name="at"/>. The backtests entered at 09:35 ET, so <c>&lt;session&gt;T09:35:00</c>
     /// returns the backtest's entry strikes. The session switches at the close: a date-only
     /// <paramref name="at"/> reads 16:00 ET and returns the answer for the next session. SPY, QQQ and
-    /// IWM; any other symbol returns every window as <c>unavailable</c>. Requires Alpha+.
+    /// IWM; any other symbol returns every window as <c>unavailable</c>. Requires Growth+
+    /// (Growth: the last 12 months; Alpha: any session since 2018).
     /// </summary>
     public Task<JsonElement> SellWindowAsync(string symbol, string at, CancellationToken ct = default)
         => GetAsync($"/v1/strategies/sell-window/{Seg(symbol)}", new() { ["at"] = at }, ct);

@@ -42,8 +42,8 @@ identical POCO shapes.
 | `GET /v1/exposure/summary/{symbol}?at=...` | `ExposureSummaryAsync` |
 | `GET /v1/exposure/narrative/{symbol}?at=...` | `NarrativeAsync` |
 | `GET /v1/exposure/zero-dte/{symbol}?at=...` | `ZeroDteAsync` |
-| `GET /v1/exposure/expiry-impact/{symbol}?at=...` | `ExpiryImpactAsync`: compares the SPY or QQQ gamma distribution with the same captured inputs after excluding one expiry (Alpha+) |
-| `GET /v1/exposure/strike-dependency/{symbol}?at=...` | `StrikeDependencyAsync`: attributes the gamma at one exact observed SPY or QQQ strike to its expiries (Alpha+) |
+| `GET /v1/exposure/expiry-impact/{symbol}?at=...` | `ExpiryImpactAsync`: compares the SPY or QQQ gamma distribution with the same captured inputs after excluding one expiry (Growth+; Growth: the last 12 months, Alpha: the full archive) |
+| `GET /v1/exposure/strike-dependency/{symbol}?at=...` | `StrikeDependencyAsync`: attributes the gamma at one exact observed SPY or QQQ strike to its expiries (Growth+; Growth: the last 12 months, Alpha: the full archive) |
 | `GET /v1/maxpain/{symbol}?at=...` | `MaxPainAsync` |
 | `GET /v1/vrp/{symbol}?at=...` | `VrpAsync` |
 | `GET /v1/stockquote/{symbol}?at=...` | `StockQuoteAsync` |
@@ -55,7 +55,7 @@ The `at` parameter accepts:
 - `"2026-03-05"` (defaults to 16:00 ET)
 - `DateTime` overload
 
-## sell-window replay (Alpha+)
+## sell-window replay (Growth+)
 
 `hx.SellWindowTypedAsync(symbol, "<session>T09:35:00")` calls `GET /v1/strategies/sell-window/{symbol}?at=...`. It replays the answer to "should you sell options today?" for SPY, QQQ and IWM on any session since 2018, with sell, skip or unavailable per listed expiry and the trades to place, strikes included. `at=<session>T09:35:00` returns the backtest's entry strikes. Own response shape (`SellWindowResponse`), not the strategy decision envelope. More than 5 million backtests led to this endpoint.
 
@@ -96,8 +96,12 @@ nullability mirror the live API.
 
 ## Tier breakdown
 
-The Historical API requires the **Alpha plan or higher** on every
-endpoint. Sign up: <https://flashalpha.com>.
+The Historical API requires the **Growth plan or higher**. Growth covers the
+last 12 months on the endpoints the Growth plan has live; Alpha covers the
+full archive since 2017-01-03 and the Alpha-only endpoints (VRP, advanced
+volatility). Historical requests do not count toward the daily limit; up to 4
+run at once per account, and more return HTTP 429 `concurrency_limit`. Sign
+up: <https://flashalpha.com>.
 
 ## Quick start
 
