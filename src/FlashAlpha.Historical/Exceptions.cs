@@ -76,9 +76,9 @@ public class InsufficientDataException : FlashAlphaHistoricalException
         : base(message, 404, response) { }
 }
 
-/// <summary>Raised on HTTP 429. Historical requests do not count toward the daily quota; a 429
-/// means more than 4 historical requests were in flight for the account
-/// (<c>concurrency_limit</c>). Retry when one completes.</summary>
+/// <summary>Raised on HTTP 429: the daily quota (shared with the live API) is exhausted, or more
+/// than 4 historical requests were in flight for the account (<c>concurrency_limit</c>; retry
+/// when one completes).</summary>
 public class RateLimitException : FlashAlphaHistoricalException
 {
     public int? RetryAfter { get; }
